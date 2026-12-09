@@ -8,13 +8,13 @@ Overview, API and the recommended FiveM server loop: root `README.md`.
 
 ## Pieces
 
-| Piece                                                                     | Use                                                                                                 |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `worldToHex`, `hexCenter`, `hexDisk`, `hexRing`, `hexNeighbors`, `hexKey` | maths, same convention as AstraMapper (`src/lib/world/hex.ts`)                                      |
-| `HexLayer<T>`                                                             | typed data per cell: economy zone (`m_zona`), NPC density, event tables, import region. JSON in/out |
-| `PresenceTracker`                                                         | which cell each player/vehicle is in, `enter`/`leave` events, dead band against border flapping     |
-| `ActiveSet`                                                               | cells that are alive around players (radius + hysteresis ring)                                      |
-| `TickScheduler`                                                           | per-cell tickers by tier (hot/warm/cold), budgeted, fair, with metrics                              |
+| Piece                                                                                                                                                    | Use                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `worldToHex`, `hexCenter`, `hexCorners`, `hexDisk`, `hexDiskSize`, `hexRing`, `hexNeighbors`, `hexDistance`, `hexKey`, `hexKeyOf`, `keyToHex`, `sameHex` | maths, same convention as AstraMapper (`src/lib/world/hex.ts`)                                      |
+| `HexLayer<T>`                                                                                                                                            | typed data per cell: economy zone (`m_zona`), NPC density, event tables, import region. JSON in/out |
+| `PresenceTracker`                                                                                                                                        | which cell each player/vehicle is in, `enter`/`leave` events, dead band against border flapping     |
+| `ActiveSet`                                                                                                                                              | cells that are alive around players (radius + hysteresis ring)                                      |
+| `TickScheduler`                                                                                                                                          | per-cell tickers by tier (hot/warm/cold), budgeted, fair, with metrics                              |
 
 ## Open decisions
 

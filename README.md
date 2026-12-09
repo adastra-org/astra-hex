@@ -16,13 +16,13 @@ bun run build   # dist/astra_hex.js, one file to drop in a FiveM resource
 
 ## Pieces
 
-| Piece                                                                     | Use                                                                                        |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `worldToHex`, `hexCenter`, `hexDisk`, `hexRing`, `hexNeighbors`, `hexKey` | maths                                                                                      |
-| `HexLayer<T>`                                                             | typed data per cell (economy zone, NPC density, event tables). JSON in/out                 |
-| `PresenceTracker`                                                         | which cell each player/vehicle is in; `enter`/`leave` events with a dead band              |
-| `ActiveSet`                                                               | cells that are alive around players (radius + hysteresis ring); activated/deactivated diff |
-| `TickScheduler`                                                           | runs registered tickers per cell at a rate that depends on the cell's tier                 |
+| Piece                                                                                                                                                    | Use                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `worldToHex`, `hexCenter`, `hexCorners`, `hexDisk`, `hexDiskSize`, `hexRing`, `hexNeighbors`, `hexDistance`, `hexKey`, `hexKeyOf`, `keyToHex`, `sameHex` | maths                                                                                      |
+| `HexLayer<T>`                                                                                                                                            | typed data per cell (economy zone, NPC density, event tables). JSON in/out                 |
+| `PresenceTracker`                                                                                                                                        | which cell each player/vehicle is in; `enter`/`leave` events with a dead band              |
+| `ActiveSet`                                                                                                                                              | cells that are alive around players (radius + hysteresis ring); activated/deactivated diff |
+| `TickScheduler`                                                                                                                                          | runs registered tickers per cell at a rate that depends on the cell's tier                 |
 
 ## TickScheduler
 
@@ -66,7 +66,7 @@ const result = scheduler.step(nowMs)
 API:
 
 - `register(def)` returns an unregister function. `unregister(id)`, `tickerIds()`.
-- `setPresence(sources)`: sources' cells become `hot`, the rest of the active set `warm`, the rest stop. Returns the `ActiveSet` diff, so the same call can spawn/despawn. Pass `{ active }` to share your own `ActiveSet`.
+- `setPresence(sources)`: sources' cells become `hot`, the rest of the active set `warm`, the rest stop. Returns the `ActiveSet` diff, so the same call can spawn/despawn. Pass `{ active }` in the constructor options to share your own `ActiveSet`.
 - `setTiers(hot, warm)`: same, when activation is computed elsewhere. `setColdCells(cells)`: inactive cells that cold tickers should reach. `tierOf`, `cellsIn`, `clearCells`.
 - `step(nowMs)` runs what is due. Returns `{ calls, errors, ms, deferred, overrun }`.
 - `metrics()` / `resetMetrics()`: per ticker `calls, errors, totalMs, maxMs, skipped, lastError`; global `steps, calls, errors, overruns, skipped, deferred`; `cells` per tier; live `entries`; `lastStep`. JSON-safe, for a dev panel.
